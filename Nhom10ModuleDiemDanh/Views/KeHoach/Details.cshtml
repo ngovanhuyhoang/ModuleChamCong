@@ -1,0 +1,44 @@
+﻿@model KeHoachViewModel
+@{
+    Layout = null;
+}
+<div class="card shadow p-4 bg-white">
+<div>
+    <dl class="row">
+        <dt class="col-sm-4">Tên kế hoạch</dt>
+        <dd class="col-sm-8">@Model.TenKeHoach</dd>
+        <dt class="col-sm-4">Tên dự án</dt>
+        <dd class="col-sm-8">@(Model.TenDuAn ?? "Chưa có")</dd>
+        <dt class="col-sm-4">Nội dung</dt>
+        <dd class="col-sm-8">@Model.NoiDung</dd>
+        <dt class="col-sm-4">Bộ môn</dt>
+        <dd class="col-sm-8">@(Model.TenBoMon ?? "Chưa có")</dd>
+        <dt class="col-sm-4">Cấp độ</dt>
+        <dd class="col-sm-8">@(Model.TenCapDoDuAn ?? "Chưa có")</dd>
+        <dt class="col-sm-4">Thời gian diễn ra</dt>
+        <dd class="col-sm-8">@Model.ThoiGianBatDau.ToString("dd/MM/yyyy HH:mm") - @Model.ThoiGianKetThuc.ToString("dd/MM/yyyy HH:mm")</dd>
+            <dt class="col-sm-4">Trạng thái</dt>
+            <dd class="col-sm-8">
+                @{
+                    var now = DateTime.Now;
+                    var start = Model.ThoiGianBatDau;
+                    var end = Model.ThoiGianKetThuc;
+                    string statusText;
+                    if (now < start)
+                    {
+                        statusText = "Sắp diễn ra";
+                    }
+                    else if (now >= start && now <= end)
+                    {
+                        statusText = "Đang diễn ra";
+                    }
+                    else
+                    {
+                        statusText = "Đã diễn ra";
+                    }
+                }
+                @statusText
+            </dd>
+    </dl>
+</div>
+</div>

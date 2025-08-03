@@ -1,0 +1,74 @@
+﻿@model API.Data.CapDoDuAn
+@{
+    Layout = null;
+}
+
+<form id="editForm" method="post" asp-action="Edit">
+    <input type="hidden" asp-for="IdCDDA" />
+    <div class="modal-body">
+        <div class="mb-3">
+            <label asp-for="TenCapDoDuAn" class="form-label" style="color: black">Tên cấp độ dự án:</label>
+            <input asp-for="TenCapDoDuAn" class="form-control" required />
+            <span asp-validation-for="TenCapDoDuAn" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="MaCapDoDuAn" class="form-label" style="color: black;">Mã cấp độ dự án:</label>
+            <input asp-for="MaCapDoDuAn" class="form-control" required />
+            <span asp-validation-for="MaCapDoDuAn" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="MoTa" class="form-label" style="color: black;">Mô tả:</label>
+            <input asp-for="MoTa" class="form-control" required />
+            <span asp-validation-for="MoTa" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success">Cập nhật</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+    </div>
+</form>
+<script>
+    $(document).ready(function () {
+        $.validator.unobtrusive.parse($('#modalFormEdit'));
+    });
+    $('#modalFormEdit').on('shown.bs.modal', function () {
+        $.validator.unobtrusive.parse($(this));
+    });
+
+</script>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Mở modal và load nội dung từ Edit
+        function openEditModal(id) {
+            $.get(`/CapDoDuAn/Edit/${id}`, function (html) {
+                $('#editModalBody').html(html);
+                $('#editModal').modal('show');
+                $.validator.unobtrusive.parse($('#editForm'));
+            });
+        }
+
+        // Submit form với AJAX
+                $(document).on('submit', '#editForm', function (e) {
+            e.preventDefault();
+            const form = $(this);
+
+            $.ajax({
+                url: form.attr('action'),
+                type: form.attr('method'),
+                data: form.serialize(),
+                success: function (result) {
+                    if (result.success) {
+                        $('#editModal').modal('hide');
+                        location.reload();  // reload trang để dữ liệu cập nhật
+                    } else {
+                        // Nếu trả về html lỗi (partial view)
+                        $('#editModalBody').html(result);
+                        $.validator.unobtrusive.parse($('#editForm'));
+                    }
+                }
+            });
+        });
+
+    </script>
+}
