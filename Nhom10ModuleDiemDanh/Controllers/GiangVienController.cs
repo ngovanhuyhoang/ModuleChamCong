@@ -5,7 +5,7 @@ namespace Nhom10ModuleDiemDanh.Controllers
 {
     public class GiangVienController : Controller
     {
-        [Authorize]
+        //[Authorize]
         public IActionResult Index()
         {
             return View("GiangVien");

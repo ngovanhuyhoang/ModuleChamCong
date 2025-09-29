@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace Nhom10ModuleDiemDanh.Controllers
 {
-    [Authorize]
+    //[Authorize]
     public class SinhViensController : Controller
     {
         public IActionResult Index()

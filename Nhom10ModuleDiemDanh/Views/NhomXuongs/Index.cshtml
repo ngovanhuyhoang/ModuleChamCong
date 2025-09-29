@@ -66,8 +66,14 @@
     <div class="card-header d-flex justify-content-between align-items-center">
         <span class="fw-bold">Danh sách nhóm xưởng</span>
         <div class="d-flex gap-2">
-            <a class="btn btn-success btn-sm" asp-action="DownloadTemplate" asp-controller="NhomXuongs">📥 Tải Template</a>
-            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#importModal">⬆️ Import Excel</button>
+            <a class="btn btn-outline-success btn-sm" asp-action="DownloadTemplate" asp-controller="NhomXuongs">
+                <i class="bi bi-file-earmark-arrow-down"></i>
+                Tải Template
+            </a>
+            <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#importModal">
+                <i class="bi bi-file-earmark-excel"></i>
+                Import Excel
+            </button>
             <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalCreate">+ Thêm mới</button>
         </div>
     </div>
@@ -111,8 +117,8 @@
                             </form>
                         </td>
                         <td>
-                            <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modalEdit_@item.x.IdNhomXuong">✏️</button>
-                            <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#modalDetail_@item.x.IdNhomXuong">🔍</button>
+                            <button class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modalEdit_@item.x.IdNhomXuong"><i class="bi bi-pencil-square"></i></button>
+                            <button class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#modalDetail_@item.x.IdNhomXuong"><i class="bi bi-eye"></i></button>
                         </td>
 
                         <!-- MODAL CHI TIẾT & SỬA -->
@@ -120,7 +126,7 @@
                             <div class="modal-dialog">
                                 <div class="modal-content">
                                     <div class="modal-header" style="background-color: yellow">
-                                        <h5 class="modal-title" style="color: black">Sửa nhóm xưởng</h5>
+                                        <h5 class="modal-title" style="color: white">Sửa nhóm xưởng</h5>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
                                     </div>
                                     <div class="modal-body">
@@ -191,7 +197,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header" style="background-color: forestgreen">
-                <h5 class="modal-title" style="color: black">Thêm nhóm xưởng</h5>
+                <h5 class="modal-title" style="color: white">Thêm nhóm xưởng</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
             </div>
             <div class="modal-body">

@@ -5,7 +5,7 @@ namespace Nhom10ModuleDiemDanh.Controllers
 {
     public class PhuTrachXuongController : Controller
     {
-        [Authorize]
+        //[Authorize]
         public IActionResult Index()
         {
             return View();

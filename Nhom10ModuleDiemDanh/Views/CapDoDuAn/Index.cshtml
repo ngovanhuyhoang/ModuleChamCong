@@ -8,20 +8,30 @@
     var trangThai = ViewBag.TrangThai as bool?;
 }
 
-<h1 class="text-white mb-4">Quản lý Cấp độ Dự án</h1>
-
-<div class="card mb-4" style="height: 100px;">
-    <div class="card-header fw-bold">¥ Bộ lọc</div>
-    <form method="get" class="d-flex gap-2 align-items-center" style="max-width: 600px; margin-top: 10px; margin-left: 10px;">
-        <input type="text" name="searchTen" class="form-control" placeholder="Tên cấp độ" value="@searchTen" />
-        <select name="trangThai" class="form-select" style="width: 150px;">
-            <option value="">-- Trạng thái --</option>
-            <option value="true" selected="@(trangThai?.ToString() == "True" ? "selected" : null)">Hoạt động</option>
-            <option value="false" selected="@(trangThai?.ToString() == "False" ? "selected" : null)">Ngừng</option>
-        </select>
-        <button type="submit" class="btn btn-primary">Lọc</button>
-    </form>
+<div class="card bg-primary text-white mb-4">
+    <div class="card-body">
+        <h2 class="mb-0">Quản lý Cấp độ Dự án</h2>
+    </div>
 </div>
+
+
+<div class="card mb-4">
+    <div class="card-header fw-bold">¥ Bộ lọc</div>
+    <div class="card-body">
+        <form method="get" class="d-flex gap-2 align-items-center w-100">
+            <input type="text" name="searchTen" class="form-control" placeholder="Tên cấp độ" value="@searchTen" />
+
+            <select name="trangThai" class="form-select" style="max-width: 180px;">
+                <option value="">-- Trạng thái --</option>
+                <option value="true" selected="@(trangThai?.ToString() == "True" ? "selected" : null)">Hoạt động</option>
+                <option value="false" selected="@(trangThai?.ToString() == "False" ? "selected" : null)">Ngừng</option>
+            </select>
+
+            <button type="submit" class="btn btn-primary">Lọc</button>
+        </form>
+    </div>
+</div>
+
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center" style="height: 50px">
@@ -69,7 +79,7 @@
                                 </form>
                             </td>
                             <td>
-                                <button class="btn btn-warning" onclick="openEditModal('@item.IdCDDA')">✏️</button>
+                                <button class="btn btn-outline-warning" onclick="openEditModal('@item.IdCDDA')"><i class="bi bi-pencil-square"></i></button>
                             </td>
                         </tr>
 

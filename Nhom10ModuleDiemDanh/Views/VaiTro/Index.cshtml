@@ -23,9 +23,9 @@
             <tr>
                 <td>@item.TenVaiTro</td>
                 <td>
-                    <a asp-action="Edit" asp-route-id="@item.IdVaiTro" class="btn btn-sm btn-warning">Sửa</a>
-                    <a asp-action="Delete" asp-route-id="@item.IdVaiTro" class="btn btn-sm btn-danger"
-                       onclick="return confirm('Bạn có chắc muốn xóa vai trò này?');">Xóa</a>
+                    <a asp-action="Edit" asp-route-id="@item.IdVaiTro" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil-square"></i></a>
+                    <a asp-action="Delete" asp-route-id="@item.IdVaiTro" class="btn btn-sm btn-outline-danger"
+                       onclick="return confirm('Bạn có chắc muốn xóa vai trò này?');"><i class="bi bi-trash3"></i></a>
                 </td>
             </tr>
         }

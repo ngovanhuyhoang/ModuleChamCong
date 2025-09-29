@@ -70,7 +70,7 @@
                             <form asp-action="DoiTrangThaiSinhVien" method="post" class="d-inline">
                                 <input type="hidden" name="idSinhVien" value="@sv.IdSinhVien" />
                                 <input type="hidden" name="idNhomXuong" value="@ViewBag.IdNhomXuong" />
-                                <button type="submit" class="btn btn-sm btn-warning">Đổi trạng thái</button>
+                                <button type="submit" class="btn btn-sm btn-outline-warning"><i class="bi bi-arrow-repeat"></i></button>
                             </form>
                         </td>
                     </tr>
@@ -82,5 +82,5 @@
 
 <!-- NÚT QUAY LẠI -->
 <div class="mt-3">
-    <a asp-action="Index" class="btn btn-secondary">← Quay lại nhóm xưởng của tôi</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">← Quay lại nhóm xưởng của tôi</a>
 </div>

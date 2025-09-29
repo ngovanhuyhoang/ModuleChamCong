@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Nhom10ModuleDiemDanh.Models.CoSoViewModel>
+@model IEnumerable<Nhom10ModuleDiemDanh.Models.CoSoViewModel>
 
 @{
     Layout = "~/Views/Shared/CanBoDaoTaoLayout.cshtml";
@@ -67,24 +67,42 @@
                                 </div>
                             </td>
                             <td>
-                                <a href="#" class="btn btn-warning btn-sm edit-btn" data-id="@item.value.IdCoSo" data-bs-toggle="modal" data-bs-target="#editModal">✏️</a>
-                                <a href="#" class="btn btn-info btn-sm details-btn" data-id="@item.value.IdCoSo" data-bs-toggle="modal" data-bs-target="#detailsModal">🔍</a>
-                                @* <a asp-controller="CaHocs" asp-action="DanhSachTheoCoSo" asp-route-id="@item.value.IdCoSo" class="btn btn-outline-primary">
-                                    <i class="fas fa-clock"></i> Ca học
-                                </a>  *@
-                                <a asp-controller="CaHocs" asp-action="Index" asp-route-coSoId="@item.value.IdCoSo" class="btn btn-sm btn-primary">
-                                    Ca học
+                                <a href="#" class="btn btn-outline-warning btn-sm edit-btn"
+                                   data-id="@item.value.IdCoSo"
+                                   data-bs-toggle="modal"
+                                   data-bs-target="#editModal">
+                                    <i class="bi bi-pencil-square"></i>
                                 </a>
-                                <a asp-controller="IPs" asp-action="Index" asp-route-coSoId="@item.value.IdCoSo" class="btn btn-sm btn-warning">
-                                    IP
+
+                                <a href="#" class="btn btn-outline-info btn-sm details-btn"
+                                   data-id="@item.value.IdCoSo"
+                                   data-bs-toggle="modal"
+                                   data-bs-target="#detailsModal">
+                                    <i class="bi bi-eye"></i>
                                 </a>
+
+                                <a asp-controller="CaHocs"
+                                   asp-action="Index"
+                                   asp-route-coSoId="@item.value.IdCoSo"
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-calendar"></i>
+                                </a>
+
+                                <a asp-controller="IPs"
+                                   asp-action="Index"
+                                   asp-route-coSoId="@item.value.IdCoSo"
+                                   class="btn btn-sm btn-outline-warning">
+                                    <i class="bi bi-hdd-network"></i>
+                                </a>
+
                                 <a asp-controller="DiaDiems"
                                    asp-action="ListByCoSo"
                                    asp-route-idCoSo="@item.value.IdCoSo"
                                    class="btn btn-outline-info"
                                    target="_self">
-                                    <i class="fas fa-map-marker-alt"></i> Địa điểm
+                                    <i class="bi bi-geo-alt"></i>
                                 </a>
+
                             </td>
                         </tr>
                     }

@@ -103,9 +103,8 @@
                             </form>
                         </td>
                         <td>
-@*                             <a asp-controller="BoMonCoSo" asp-action="Index" asp-route-idBoMon="@item.x.IDBoMon" asp-route-tenBoMon="@item.x.TenBoMon" class="btn btn-secondary btn-sm">Bộ môn cơ sở</a> *@
-                            <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modalEdit_@item.x.IDBoMon">✏️</button>
-                            <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#modalDetail_@item.x.IDBoMon">🔍</button>
+                            <button class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modalEdit_@item.x.IDBoMon"><i class="bi bi-pencil-square"></i></button>
+                            <button class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#modalDetail_@item.x.IDBoMon"><i class="bi bi-eye"></i></button>
                         </td>
 
                         <div class="modal fade" id="modalEdit_@item.x.IDBoMon" tabindex="-1" aria-hidden="true">

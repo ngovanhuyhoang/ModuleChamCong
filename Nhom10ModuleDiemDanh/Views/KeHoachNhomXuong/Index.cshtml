@@ -6,8 +6,7 @@
 <!-- TIÊU ĐỀ -->
 <div class="card bg-primary text-white mb-4">
     <div class="card-body">
-        <h2 class="card-title mb-0">📋 Danh sách Kế hoạch - Nhóm xưởng</h2>
-        @* <div class="mt-1 fw-light fst-italic">🗂 Kế hoạch: @ViewBag.TenKeHoach</div> *@
+        <h2 class="card-title mb-0">Danh sách Kế hoạch - Nhóm xưởng</h2>
     </div>
 </div>
 
@@ -28,10 +27,7 @@
                     <th>Thời Gian Thực Tế</th>
                     <th>Số Buổi</th>
                     <th>Số Sinh Viên</th>
-                    @* <th>Ngày Tạo</th>
-                    <th>Ngày Cập Nhật</th> *@
                     <th>Trạng Thái</th>
-                    <th>Chức năng</th>
                 </tr>
             </thead>
             <tbody>
@@ -50,21 +46,10 @@
                         <td>@item.x.NgayBatDau?.ToString("dd/MM/yyyy") - @item.x.NgayKetThuc?.ToString("dd/MM/yyyy")</td>
                         <td>@item.x.SoBuoi</td>
                         <td>@item.x.SoSinhVien</td>
-                        @* <td>@item.x.NgayTao.ToString("dd/MM/yyyy")</td>
-                        <td>@(item.x.NgayCapNhat?.ToString("dd/MM/yyyy"))</td> *@
                         <td>
                             <span class="badge @(item.x.TrangThai == 1 ? "bg-success" : "bg-secondary")">
                                 @(item.x.TrangThai == 1 ? "Hoạt động" : "Ngừng")
                             </span>
-                        </td>
-                        <td>
-                            @* <a asp-action="Edit" asp-route-id="@item.x.IdKHNX" class="btn btn-sm btn-warning">Sửa</a>
-                            <form asp-action="DeleteConfirmed" asp-route-id="@item.x.IdKHNX" method="post" style="display:inline" onsubmit="return confirm('Bạn có chắc muốn xoá?');">
-                                <input type="hidden" name="id" value="@item.x.IdKHNX" />
-                                <button type="submit" class="btn btn-sm btn-danger">Xoá</button>
-                            </form> *@
-
-                            <a asp-action="Details" asp-route-id="@item.x.IdKHNX" class="btn btn-sm btn-primary">Chi tiết</a>
                         </td>
                     </tr>
                 }
@@ -83,15 +68,8 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
             </div>
             <div class="modal-body" id="createPlanModalBody">
-                @* Đã thêm ID cho modal body để JavaScript có thể nhắm mục tiêu nếu cần *@
-                <!-- Nội dung form sẽ được nhúng trực tiếp vào đây -->
                 @await Html.PartialAsync("Create", new API.Data.KeHoachNhomXuong { IdKeHoach = ViewBag.IdKeHoach })
             </div>
-            @* Nếu bạn muốn có footer cho modal, bạn có thể thêm vào đây, ví dụ:
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-            </div>
-            *@
         </div>
     </div>
 </div>

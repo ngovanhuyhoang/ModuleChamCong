@@ -6,7 +6,12 @@
     var totalPages = ViewBag.TotalPages as int? ?? 1;
 }
 
-<h2 class="text-white mb-4">Chọn sinh viên để thêm vào nhóm xưởng</h2>
+
+<div class="card bg-primary text-white mb-4">
+    <div class="card-body">
+        <h2 class="text-white mb-4">Chọn sinh viên để thêm vào nhóm xưởng</h2>
+    </div>
+</div>
 
 @if (!Model.Any())
 {
@@ -18,7 +23,7 @@ else
         <input type="hidden" name="IdNhomXuong" value="@idNhomXuong" />
 
         <div class="card">
-            <div class="card-header fw-bold">📋 Danh sách sinh viên chưa có nhóm</div>
+            <div class="card-header fw-bold">Danh sách sinh viên chưa có nhóm</div>
             <div class="table-responsive p-3">
                 <table class="table table-bordered table-hover text-center">
                     <thead class="table-light">
@@ -63,8 +68,8 @@ else
         }
 
         <div class="mt-3 d-flex justify-content-between">
-            <a class="btn btn-secondary" href="@Url.Action("Index", "NhomXuongs")">⬅️ Quay lại nhóm</a>
-            <button type="submit" class="btn btn-primary">✅ Thêm vào nhóm</button>
+            <a class="btn btn-outline-secondary" href="@Url.Action("Index", "NhomXuongs")"> Quay lại nhóm</a>
+            <button type="submit" class="btn btn-primary">+ Thêm vào nhóm</button>
         </div>
     </form>
 }

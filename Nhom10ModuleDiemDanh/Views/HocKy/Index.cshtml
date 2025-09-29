@@ -9,30 +9,27 @@
     var trangThai = ViewBag.TrangThai as bool?;
 }
 
-@* <form method="get">
-    <input type="text" name="searchTenHocKy" value="@ViewBag.SearchTenHocKy" placeholder="Tên học kỳ" />
-    <select name="trangThai">
-        <option value="">--Trạng thái--</option>
-        <option value="true" selected="@(ViewBag.TrangThai?.ToString() == "True" ? "selected" : null)">Hoạt động</option>
-        <option value="false" selected="@(ViewBag.TrangThai?.ToString() == "False" ? "selected" : null)">Ngừng</option>
-    </select>
-    <button type="submit">Lọc</button>
-</form> *@
-<h1 class="text-white" style="margin-bottom: 50px">Quản lý học kỳ</h1>
-
-<div class="card" style="height: 100px; margin-bottom: 50px;">
-    <div class="card-header fw-bold">¥ Bộ lọc</div>
-    <form method="get" class="d-flex gap-2 align-items-center mb-3" style="max-width: 600px; margin-top: 10px; margin-left: 10px">
-        <input type="text" name="searchTen" class="form-control" placeholder="Tên học kỳ" value="@searchTen" />
-        <select name="trangThai" class="form-select" style="width: 150px;">
-            <option value="">-- Trạng thái --</option>
-            <option value="true" selected="@(ViewBag.TrangThai?.ToString() == "True" ? "selected" : null)">Hoạt động</option>
-            <option value="false" selected="@(ViewBag.TrangThai?.ToString() == "False" ? "selected" : null)">Ngừng</option>
-        </select>
-        <button type="submit" class="btn btn-primary">Lọc</button>
-    </form>
-
+<div class="card bg-primary text-white mb-4">
+    <div class="card-body">
+        <h2 class="mb-0">Quản lý Học Kỳ</h2>
+    </div>
 </div>
+
+<div class="card mb-4">
+    <div class="card-header fw-bold">¥ Bộ lọc</div>
+    <div class="card-body">
+        <form method="get" class="d-flex gap-2 align-items-center w-100">
+            <input type="text" name="searchTen" class="form-control" placeholder="Tên học kỳ" value="@searchTen" />
+            <select name="trangThai" class="form-select" style="max-width: 180px;">
+                <option value="">-- Trạng thái --</option>
+                <option value="true" selected="@(ViewBag.TrangThai?.ToString() == "True" ? "selected" : null)">Hoạt động</option>
+                <option value="false" selected="@(ViewBag.TrangThai?.ToString() == "False" ? "selected" : null)">Ngừng</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Lọc</button>
+        </form>
+    </div>
+</div>
+
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center" style="height: 50px">
@@ -82,7 +79,10 @@
                             </form>
                         </td>
                         <td>
-                                <button class="btn btn-warning" onclick="openEditModal('@item.IdHocKy')">✏️</button>
+                                <button class="btn btn-outline-warning" onclick="openEditModal('@item.IdHocKy')">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+
 
                         </td>
                     </tr>
@@ -91,7 +91,7 @@
                         <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
                             <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content">
-                                    <div class="modal-header bg-primary text-white">
+                                    <div class="modal-header bg-warning text-white">
                                         <h5 class="modal-title">Chỉnh sửa học kỳ</h5>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                                     </div>

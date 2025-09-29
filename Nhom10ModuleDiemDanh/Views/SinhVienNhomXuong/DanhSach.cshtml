@@ -8,11 +8,14 @@
     var idNhomXuong = ViewBag.IdNhomXuong as Guid?;
     var tenNhomXuong = ViewBag.TenNhomXuong as string ?? "Nhóm xưởng";
 }
-
-<h2 class="text-white mb-4">Danh sách sinh viên trong <strong>@tenNhomXuong</strong></h2>
+<div class="card bg-primary text-white mb-4">
+    <div class="card-body">
+        <h2 class="text-white mb-4">Danh sách sinh viên trong <strong>@tenNhomXuong</strong></h2>
+    </div>
+</div>
 
 <div class="card mb-4">
-    <div class="card-header fw-bold">🎯 Bộ lọc</div>
+    <div class="card-header fw-bold">Bộ lọc</div>
     <form method="get" class="d-flex gap-2 align-items-center p-3">
         <input type="text" name="searchMa" class="form-control" placeholder="Mã sinh viên" value="@searchMa" />
         <select name="trangThai" class="form-select" style="width: 150px;">
@@ -26,12 +29,12 @@
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <span class="fw-bold">📋 Danh sách sinh viên thuộc nhóm</span>
+        <span class="fw-bold">Danh sách sinh viên thuộc nhóm</span>
         <div class="d-flex gap-2">
             <a class="btn btn-primary" href="@Url.Action("ThemSinhVien", "SinhVienNhomXuong", new { idNhomXuong })">
-                ➕ Thêm sinh viên vào nhóm
+                + Thêm sinh viên vào nhóm
             </a>
-            <a class="btn btn-secondary" href="@Url.Action("Index", "NhomXuongs")">⬅️ Quay lại nhóm xưởng</a>
+            <a class="btn btn-outline-secondary" href="@Url.Action("Index", "NhomXuongs")">Quay lại nhóm xưởng</a>
         </div>
     </div>
 
@@ -70,11 +73,11 @@
                                 </span>
                             </td>
                             <td>
-                                <a class="btn btn-info btn-sm" href="@Url.Action("Details", "SinhVienNhomXuong", new { id = item.IdSinhVien })">👁️ Xem</a>
+                                <a class="btn btn-outline-info btn-sm" href="@Url.Action("Details", "SinhVienNhomXuong", new { id = item.IdSinhVien })"><i class="bi bi-eye"></i></a>
                                 <form asp-action="XoaKhoiNhom" asp-controller="SinhVienNhomXuong" method="post" class="d-inline">
                                     <input type="hidden" name="id" value="@item.IdSinhVien" />
                                     <input type="hidden" name="idNhomXuong" value="@idNhomXuong" />
-                                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Xoá sinh viên khỏi nhóm?')">🗑️ Xoá</button>
+                                    <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Xoá sinh viên khỏi nhóm?')"><i class="bi bi-trash3"></i></button>
                                 </form>
                             </td>
                         </tr>

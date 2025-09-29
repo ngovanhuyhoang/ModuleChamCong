@@ -261,10 +261,6 @@
                             <label class="form-label" style="color: black">Ngày học</label>
                             <input name="NgayHoc" type="date" class="form-control" required />
                         </div>
-                        @* <div class="col-md-6">
-                            <label class="form-label">Thời gian</label>
-                            <input name="ThoiGian" id="addThoiGian" class="form-control" readonly />
-                        </div>*@
                         <input type="hidden" name="ThoiGian" id="addThoiGian" />
                         <div class="col-md-6">
                             <label class="form-label" style="color: black">Nội dung</label>
@@ -280,21 +276,10 @@
                                 <option value="">Chọn tên ca học</option>
                             </select>
                         </div>
-                       @* <div class="col-md-6">
-                            <label class="form-label" style="color: black">Điểm danh trễ</label>
-                            <input name="DiemDanhTre" class="form-control" value="15 phút" readonly />
-                        </div>*@
                         <div class="col-md-6">
                             <label class="form-label" style="color: black">Điểm danh trễ (phút)</label>
                             <input name="DiemDanhTre" class="form-control" value="15" type="number" min="0" required />
                         </div>
-                        @*<div class="col-md-6">
-                            <label class="form-label">Trạng thái</label>
-                            <select name="TrangThai" class="form-select">
-                                <option value="1">Hoạt động</option>
-                                <option value="0">Ngừng</option>
-                            </select>
-                        </div>*@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>

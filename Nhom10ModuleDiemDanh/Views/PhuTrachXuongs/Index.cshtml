@@ -5,9 +5,11 @@
 }
 
 <div class="container-fluid">
-    @* <a href="/PhuTrachXuongs/Create" class="btn btn-primary">
-        <i class="fas fa-plus me-1"></i> Thêm
-    </a> *@
+    <div class="card bg-primary text-white mb-4">
+        <div class="card-body">
+            <h2 class="mb-0">Quản lý Phụ Trách Xưởng</h2>
+        </div>
+    </div>
 
     <div class="card shadow mb-4">
         <div class="card-header py-3 bg-gradient-primary">
@@ -24,14 +26,6 @@
                                value="@ViewBag.SearchMa" placeholder="Mã phụ trách...">
                     </div>
                 </div>
-
-                <!-- Lọc theo cơ sở nếu có -->
-                @*             <div class="col-md-3">
-                <label for="coSoFilter" class="form-label">Cơ sở</label>
-                <select class="form-select" name="coSoFilter" asp-items="ViewBag.CoSoList">
-                    <option value="">-- Tất cả --</option>
-                </select>
-            </div> *@
 
                 <!-- Lọc theo trạng thái -->
                 <div class="col-md-5">
@@ -137,13 +131,13 @@
                                     <td>@item.NgayTao.ToString("dd/MM/yyyy")</td>
                                     <td>@(item.NgayCapNhat?.ToString("dd/MM/yyyy") ?? "")</td>
                                     <td>
-                                        <button type="button" class="btn btn-warning" onclick="openEditModal('@item.IdNhanVien')">
-                                            <i class="fas fa-edit"></i> Sửa
+                                        <button type="button" class="btn btn-outline-warning" onclick="openEditModal('@item.IdNhanVien')">
+                                            <i class="bi bi-pencil-square"></i>
                                         </button>
 
 
                                         <form asp-action="ToggleStatus" asp-route-id="@item.IdNhanVien" method="post" style="display:inline-block" onsubmit="return confirm('Bạn có chắc muốn đổi trạng thái không?');">
-                                            <button type="submit" class="btn btn-sm btn-info">Đổi trạng thái</button>
+                                            <button type="submit" class="btn btn-sm btn-outline-info"><i class="bi bi-arrow-repeat"></i></button>
                                         </form>
                                     </td>
                                 </tr>
